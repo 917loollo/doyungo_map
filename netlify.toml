@@ -1,0 +1,21 @@
+# Netlify 서버 쪽 프록시 설정 (키는 이 파일에만 있고 방문자에게는 보이지 않아요)
+[[redirects]]
+  from = "/bus/*"
+  to = "http://ws.bus.go.kr/api/rest/:splat?ServiceKey=1ae9f769eeaa64104fe689f0d485f115a1d3ae470064fb69593e1f3b45863eb0"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/kakao/*"
+  to = "https://dapi.kakao.com/v2/routing/:splat"
+  status = 200
+  force = true
+  [redirects.headers]
+    Authorization = "KakaoAK 25cf69cf006ad4edf754ed3bfc151cd3"
+
+# 지하철 실시간 도착 (서울 열린데이터광장). sample 키는 시험용이라 5건까지만 나와요 → 본인 키로 바꿔 주세요
+[[redirects]]
+  from = "/subway/*"
+  to = "http://swopenapi.seoul.go.kr/api/subway/sample/json/realtimeStationArrival/0/10/:splat"
+  status = 200
+  force = true

@@ -1,0 +1,4 @@
+# netlify.toml이 적용되지 않는 배포 방식을 위한 예비 설정 (서울 버스)
+/bus/*  http://ws.bus.go.kr/api/rest/:splat?ServiceKey=1ae9f769eeaa64104fe689f0d485f115a1d3ae470064fb69593e1f3b45863eb0  200!
+/kakao/*  https://dapi.kakao.com/v2/routing/:splat  200!
+/subway/*  http://swopenapi.seoul.go.kr/api/subway/sample/json/realtimeStationArrival/0/10/:splat  200!
